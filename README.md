@@ -1,4 +1,10 @@
-# nix-flakes-public
+<p align="center"><img src="docs/assets/banner.png" alt="nix-flakes-public: A public stub that stands in for the private nix-flakes repository" width="880"></p>
+
+<p align="center"><strong>A public stub that stands in for the private nix-flakes repository</strong></p>
+
+<p align="center"><a href="https://github.com/conao3/nix-flakes-public/stargazers"><img src="https://img.shields.io/github/stars/conao3/nix-flakes-public?style=flat" alt="GitHub stars"></a></p>
+
+<h1>nix-flakes-public</h1>
 
 Public compatibility stub for repositories that expect `conao3/nix-flakes` as a sibling checkout.
 
