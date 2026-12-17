@@ -1,0 +1,38 @@
+name: CI
+
+"on":
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v32.1.0
+        with:
+          enable_kvm: false
+          set_as_trusted_user: false
+      - name: Install the pinned Nix formatter
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location --proto '=https' \
+            --output "$RUNNER_TEMP/nixfmt" \
+            https://github.com/NixOS/nixfmt/releases/download/v1.5.0/nixfmt
+          printf '%s  %s\n' \
+            aa029247ab89c897e2f3948463967553f902f86e86e3402fa28cb29c4a44f745 \
+            "$RUNNER_TEMP/nixfmt" | sha256sum --check
+          chmod 0755 "$RUNNER_TEMP/nixfmt"
+      - name: Check syntax, formatting, and registry contract
+        run: make check NIXFMT="$RUNNER_TEMP/nixfmt"

@@ -23,3 +23,9 @@ cd nixos-configuration
 nix flake lock --update-input nix-flakes
 ```
 
+## Development checks
+
+Run `make check` with GNU Make, Nix, and the official Nix formatter (`nixfmt`) on
+your PATH. The check parses the module, verifies its formatting, and evaluates
+it to ensure it still supplies an empty `nix.registry` and no other settings.
+It does not build anything or apply the module to your system.
